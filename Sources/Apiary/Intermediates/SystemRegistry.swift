@@ -6,13 +6,14 @@
 //
 
 import Deltille
+import OrderedCollections
 
 @MainActor
 internal class SystemRegistry {
     
-    internal private(set) var registry: [ObjectIdentifier: any System] = [
+    internal private(set) var registry: OrderedDictionary<ObjectIdentifier, any System> = [
         
-        ObjectIdentifier(BoundingVolumeSystem<Triangle>.self) : BoundingVolumeSystem<Triangle>()
+        ObjectIdentifier(BoundingVolumeSystem<Triangle>.self): BoundingVolumeSystem<Triangle>()
     ]
 }
 
@@ -20,22 +21,16 @@ internal extension SystemRegistry {
     
     func get<T: System>(system _: T.Type) -> T? {
         
-        let key = ObjectIdentifier(T.self)
-        
-        return registry[key] as? T
+        registry[ObjectIdentifier(T.self)] as? T
     }
     
     func remove<T: System>(system _: T.Type) {
         
-        let key = ObjectIdentifier(T.self)
-        
-        registry.removeValue(forKey: key)
+        registry.removeValue(forKey: ObjectIdentifier(T.self))
     }
     
     func set<T: System>(_ system: T) {
         
-        let key = ObjectIdentifier(T.self)
-        
-        registry[key] = system
+        registry[ObjectIdentifier(T.self)] = system
     }
 }

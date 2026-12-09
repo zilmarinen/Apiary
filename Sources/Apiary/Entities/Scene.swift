@@ -51,7 +51,7 @@ public extension Scene {
     
     func update() {
         
-        for (_, system) in systems.registry {
+        for system in systems.registry.values {
             
             system.update(scene: self)
         }
