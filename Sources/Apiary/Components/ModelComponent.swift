@@ -11,9 +11,9 @@ public struct ModelComponent: @MainActor Component {
     
     public let mesh: Mesh?
     
-    public internal(set) var isHidden: Bool
+    public var isHidden: Bool
     
-    public init(_ mesh: Mesh?,
+    public init(_ mesh: Mesh? = nil,
                 _ isHidden: Bool = false) {
         
         self.mesh = mesh

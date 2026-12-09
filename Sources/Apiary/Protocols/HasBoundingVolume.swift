@@ -37,7 +37,7 @@ public extension HasBoundingVolume {
 
 public extension HasBoundingVolume {
     
-    func intersects(_ bounds: Bounds) -> Bool {
+    func intersects(_: Bounds) -> Bool {
         
         true
     }
