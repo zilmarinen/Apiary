@@ -5,8 +5,6 @@
 //  Created by Zack Brown on 09/12/2026.
 //
 
-import Euclid
-
 public struct ModelComponent: @MainActor Component {
     
     public static let componentID: String = "model"

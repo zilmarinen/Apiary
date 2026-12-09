@@ -5,6 +5,7 @@
 //  Created by Zack Brown on 09/12/2026.
 //
 
+import Deltille
 import Euclid
 import simd
 
@@ -77,5 +78,16 @@ public extension HasOrthographicCamera {
     var viewProjection: simd_float4x4 {
         
         projection * view
+    }
+    
+    // MARK: Tile
+        
+    var region: Triangle {
+        
+        let origin = Triangle(.init(transform.position),
+                              Double(grid.lattice))
+        
+        return origin.transpose(.tile,
+                                .region)
     }
 }
