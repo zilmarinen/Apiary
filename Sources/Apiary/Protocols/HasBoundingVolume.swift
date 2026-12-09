@@ -30,8 +30,6 @@ public extension HasBoundingVolume {
         set {
             
             set(newValue)
-            
-            soilable.becomeDirty()
         }
     }
 }

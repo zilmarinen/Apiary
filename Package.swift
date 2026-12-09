@@ -9,7 +9,12 @@ let package = Package(name: "Apiary",
                       products: [.library(name: "Apiary",
                                           targets: ["Apiary"])],
                       dependencies: [.package(path: "../Deltille"),
+                                     .package(url: "https://github.com/apple/swift-collections.git",
+                                              branch: "main"),
                                      .package(url: "https://github.com/nicklockwood/Euclid.git",
                                               branch: "main")],
                       targets: [.target(name: "Apiary",
-                                        dependencies: ["Deltille"])])
+                                        dependencies: [.product(name: "Collections",
+                                                                package: "swift-collections"),
+                                                       "Deltille",
+                                                       "Euclid"])])

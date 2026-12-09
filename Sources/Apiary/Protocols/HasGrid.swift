@@ -30,11 +30,7 @@ public extension HasGrid {
             for child in children {
                 
                 child.grid = newValue
-                
-                child.soilable.becomeDirty()
             }
-            
-            soilable.becomeDirty()
         }
     }
 }

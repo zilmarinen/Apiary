@@ -28,8 +28,6 @@ public extension HasOrthographicCamera {
         set {
             
             set(newValue)
-            
-            soilable.becomeDirty()
         }
     }
 }
