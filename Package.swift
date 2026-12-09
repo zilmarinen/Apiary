@@ -3,24 +3,13 @@
 
 import PackageDescription
 
-let package = Package(
-    name: "Apiary",
-    products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "Apiary",
-            targets: ["Apiary"]
-        ),
-    ],
-    targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .target(
-            name: "Apiary",
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
-        ),
-
-    ]
-)
+let package = Package(name: "Apiary",
+                      platforms: [.macOS(.v15),
+                                  .iOS(.v17)],
+                      products: [.library(name: "Apiary",
+                                          targets: ["Apiary"])],
+                      dependencies: [.package(path: "../Deltille"),
+                                     .package(url: "https://github.com/nicklockwood/Euclid.git",
+                                              branch: "main")],
+                      targets: [.target(name: "Apiary",
+                                        dependencies: ["Deltille"])])
