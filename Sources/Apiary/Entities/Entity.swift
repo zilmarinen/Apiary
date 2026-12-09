@@ -8,10 +8,10 @@
 import Foundation
 
 @MainActor
-open class Entity: @MainActor Codable, Hashable, Sendable {
+open class Entity: @MainActor Codable, Hashable, HasGrid, HasTransform, HasHierarchy, Sendable, Soilable {
     
     private enum CodingKeys: CodingKey {
-            
+        
         case children
         case components
         case id
@@ -21,12 +21,16 @@ open class Entity: @MainActor Codable, Hashable, Sendable {
     
     public internal(set) weak var parent: Entity?
     public internal(set) var children: Set<Entity> = []
-        
+    
     public let id: UUID
-        
+    
     public init(_ lattice: Double = 1.0) {
         
         self.id = .init()
+        
+        set(GridComponent(lattice))
+        set(SoilableComponent())
+        set(TransformComponent())
     }
     
     public required init(from decoder: any Decoder) throws {
