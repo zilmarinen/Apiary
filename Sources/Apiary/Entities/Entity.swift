@@ -8,7 +8,7 @@
 import Foundation
 
 @MainActor
-open class Entity: @MainActor Codable, Hashable, HasGrid, HasTransform, HasHierarchy, Sendable, Soilable {
+open class Entity: @MainActor Codable, Hashable, HasGrid, HasTransform, HasHierarchy, Sendable {
     
     private enum CodingKeys: CodingKey {
         
@@ -29,7 +29,6 @@ open class Entity: @MainActor Codable, Hashable, HasGrid, HasTransform, HasHiera
         self.id = .init()
         
         set(GridComponent(lattice))
-        set(SoilableComponent())
         set(TransformComponent())
     }
     

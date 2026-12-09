@@ -26,8 +26,6 @@ public extension HasTransform {
         set {
             
             set(newValue)
-            
-            soilable.becomeDirty()
         }
     }
 }

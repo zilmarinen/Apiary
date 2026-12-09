@@ -16,8 +16,7 @@ public struct BoundingVolumeSystem<T: Tile>: System {
         
         for entity in entities {
             
-            guard entity.soilable.isDirty,
-                  let component = entity.get(component: BoundingVolumeComponent<T>.self) else {
+            guard let component = entity.get(component: BoundingVolumeComponent<T>.self) else {
                 
                 fatalError("Missing Entity Component: [\(String(describing: self))]")
             }
@@ -26,8 +25,6 @@ public struct BoundingVolumeSystem<T: Tile>: System {
                                                entity.grid.lattice)
             
             entity.transform = .init(.init(center))
-            
-            entity.soilable.clean()
         }
     }
 }
