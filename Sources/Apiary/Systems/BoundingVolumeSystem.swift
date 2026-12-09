@@ -22,7 +22,12 @@ public struct BoundingVolumeSystem<T: Tile>: System {
                 fatalError("Missing Entity Component: [\(String(describing: self))]")
             }
             
-            //
+            let center = component.tile.center(component.scale,
+                                               entity.grid.lattice)
+            
+            entity.transform = .init(.init(center))
+            
+            entity.soilable.clean()
         }
     }
 }
