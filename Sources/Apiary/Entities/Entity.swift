@@ -13,15 +13,18 @@ open class Entity: @MainActor Codable, Hashable, Sendable {
     private enum CodingKeys: CodingKey {
             
         case children
+        case components
         case id
     }
+    
+    private var components = ComponentCollection()
     
     public internal(set) weak var parent: Entity?
     public internal(set) var children: Set<Entity> = []
         
     public let id: UUID
         
-    public init() {
+    public init(_ lattice: Double = 1.0) {
         
         self.id = .init()
     }
@@ -32,6 +35,9 @@ open class Entity: @MainActor Codable, Hashable, Sendable {
         
         self.children = try container.decode(Set<Entity>.self,
                                              forKey: .children)
+        
+        self.components = try container.decode(ComponentCollection.self,
+                                               forKey: .components)
         
         self.id = try container.decode(UUID.self,
                                        forKey: .id)
@@ -49,6 +55,9 @@ open class Entity: @MainActor Codable, Hashable, Sendable {
         try container.encode(children,
                              forKey: .children)
         
+        try container.encode(components,
+                             forKey: .components)
+        
         try container.encode(id,
                              forKey: .id)
     }
@@ -65,5 +74,43 @@ public extension Entity {
                                 rhs: Entity) -> Bool {
         
         lhs.id == rhs.id
+    }
+}
+
+public extension Entity {
+    
+    // MARK: Components
+    
+    func children<T: Component>(with type: T.Type) -> Set<Entity> {
+        
+        children.reduce(into: Set<Entity>()) { result, child in
+            
+            if child.has(component: type) {
+                
+                result.insert(child)
+            }
+            
+            result.formUnion(child.children(with: type))
+        }
+    }
+    
+    func get<T: Component>(component type: T.Type) -> T? {
+        
+        components.get(component: type)
+    }
+    
+    func has<T: Component>(component type: T.Type) -> Bool {
+        
+        components.has(component: type)
+    }
+    
+    func remove(component type: (some Component).Type) {
+        
+        components.remove(component: type)
+    }
+    
+    func set(_ component: some Component) {
+        
+        components.set(component)
     }
 }
