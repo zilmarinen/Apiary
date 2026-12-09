@@ -13,7 +13,7 @@ public struct ModelComponent: @MainActor Component {
     
     public let mesh: Mesh?
     
-    internal(set) public var isHidden: Bool
+    public internal(set) var isHidden: Bool
     
     public init(_ mesh: Mesh?,
                 _ isHidden: Bool = false) {

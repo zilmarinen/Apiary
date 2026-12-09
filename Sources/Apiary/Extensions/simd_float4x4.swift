@@ -51,7 +51,7 @@ internal extension simd_float4x4 {
 }
 
 internal extension simd_float4x4 {
-
+    
     var translation: SIMD3<Float> {
         
         get {
