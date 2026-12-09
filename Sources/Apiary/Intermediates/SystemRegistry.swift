@@ -11,10 +11,8 @@ import OrderedCollections
 @MainActor
 internal class SystemRegistry {
     
-    internal private(set) var registry: OrderedDictionary<ObjectIdentifier, any System> = [
-        
-        ObjectIdentifier(BoundingVolumeSystem<Triangle>.self): BoundingVolumeSystem<Triangle>()
-    ]
+    internal private(set) var registry: OrderedDictionary<ObjectIdentifier, any System> =
+        [ObjectIdentifier(BoundingVolumeSystem<Triangle>.self): BoundingVolumeSystem<Triangle>()]
 }
 
 internal extension SystemRegistry {

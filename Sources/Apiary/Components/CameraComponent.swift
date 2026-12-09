@@ -7,14 +7,14 @@
 
 import simd
 
-public class CameraComponent: @MainActor Component {
+public struct CameraComponent: @MainActor Component {
     
     public static let componentID: String = "camera"
     
     public var viewport: SIMD2<Float>
     
-    public var near: Float
-    public var far: Float
+    public let near: Float
+    public let far: Float
     
     public init(_ viewport: SIMD2<Float> = .zero,
                 _ near: Float = 0.1,

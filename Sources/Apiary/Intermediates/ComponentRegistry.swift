@@ -10,15 +10,14 @@ import Deltille
 @MainActor
 internal struct ComponentRegistry {
     
-    internal private(set) static var registry: [String: any Component.Type] = [
-        
-        BoundingVolumeComponent<Hexagon>.componentID : BoundingVolumeComponent<Hexagon>.self,
-        BoundingVolumeComponent<Triangle>.componentID : BoundingVolumeComponent<Triangle>.self,
-        GridComponent.componentID : GridComponent.self,
-        ModelComponent.componentID : ModelComponent.self,
-        SoilableComponent.componentID : SoilableComponent.self,
-        TransformComponent.componentID : TransformComponent.self
-    ]
+    internal private(set) static var registry: [String: any Component.Type] =
+        [BoundingVolumeComponent<Hexagon>.componentID: BoundingVolumeComponent<Hexagon>.self,
+         BoundingVolumeComponent<Triangle>
+             .componentID: BoundingVolumeComponent<Triangle>.self,
+         GridComponent.componentID: GridComponent.self,
+         ModelComponent.componentID: ModelComponent.self,
+         SoilableComponent.componentID: SoilableComponent.self,
+         TransformComponent.componentID: TransformComponent.self]
 }
 
 internal extension ComponentRegistry {

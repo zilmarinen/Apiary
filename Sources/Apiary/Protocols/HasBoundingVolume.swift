@@ -6,6 +6,7 @@
 //
 
 import Deltille
+import Euclid
 
 public protocol HasBoundingVolume: Entity {
     
@@ -31,5 +32,13 @@ public extension HasBoundingVolume {
             
             set(newValue)
         }
+    }
+}
+
+public extension HasBoundingVolume {
+    
+    func intersects(_: Bounds) -> Bool {
+        
+        true
     }
 }

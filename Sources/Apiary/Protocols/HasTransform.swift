@@ -5,6 +5,8 @@
 //  Created by Zack Brown on 09/12/2026.
 //
 
+import simd
+
 public protocol HasTransform: Entity {
     
     var transform: TransformComponent { get }
@@ -27,5 +29,17 @@ public extension HasTransform {
             
             set(newValue)
         }
+    }
+}
+
+public extension HasTransform {
+    
+    var matrix: matrix_float4x4 {
+        
+        var result = matrix_identity_float4x4
+        
+        result.translation = transform.position
+        
+        return result
     }
 }
