@@ -25,7 +25,11 @@ public extension HasGrid {
         }
         set {
             
+            guard newValue.lattice != grid.lattice else { return }
+            
             set(newValue)
+            
+            becomeDirty()
             
             for child in children {
                 

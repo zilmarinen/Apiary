@@ -26,6 +26,8 @@ public extension HasModel {
         set {
             
             set(newValue)
+            
+            becomeDirty()
         }
     }
 }

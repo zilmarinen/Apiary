@@ -30,6 +30,8 @@ public extension HasOrthographicCamera {
         set {
             
             set(newValue)
+            
+            becomeDirty()
         }
     }
 }

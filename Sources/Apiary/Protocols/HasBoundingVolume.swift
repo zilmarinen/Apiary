@@ -31,6 +31,8 @@ public extension HasBoundingVolume {
         set {
             
             set(newValue)
+            
+            becomeDirty()
         }
     }
 }

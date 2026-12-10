@@ -16,20 +16,3 @@ public struct SoilableComponent: @MainActor Component {
         self.isDirty = isDirty
     }
 }
-
-public extension SoilableComponent {
-    
-    mutating func becomeDirty() {
-        
-        guard !isDirty else { return }
-        
-        isDirty = true
-    }
-    
-    mutating func clean() {
-        
-        guard isDirty else { return }
-        
-        isDirty = false
-    }
-}

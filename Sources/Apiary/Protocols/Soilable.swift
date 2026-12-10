@@ -29,3 +29,20 @@ public extension Soilable {
         }
     }
 }
+
+public extension Soilable {
+    
+    func becomeDirty() {
+        
+        guard !soilable.isDirty else { return }
+        
+        soilable.isDirty = true
+    }
+    
+    func clean() {
+        
+        guard soilable.isDirty else { return }
+        
+        soilable.isDirty = false
+    }
+}

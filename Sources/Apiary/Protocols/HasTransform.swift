@@ -28,6 +28,8 @@ public extension HasTransform {
         set {
             
             set(newValue)
+            
+            becomeDirty()
         }
     }
 }
