@@ -17,4 +17,8 @@ let package = Package(name: "Apiary",
                                         dependencies: [.product(name: "Collections",
                                                                 package: "swift-collections"),
                                                        "Deltille",
-                                                       "Euclid"])])
+                                                       "Euclid"]),
+                                .testTarget(name: "ApiaryTests",
+                                            dependencies: ["Apiary",
+                                                           "Deltille",
+                                                           "Euclid"])])

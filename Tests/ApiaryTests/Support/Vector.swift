@@ -1,0 +1,18 @@
+//
+//  Vector.swift
+//
+//  Created by Zack Brown on 12/12/2026.
+//
+
+import Euclid
+
+internal extension Vector {
+    
+    func isEqual(to other: Vector,
+                 withPrecision p: Double = 1e-8) -> Bool {
+        
+        x.isEqual(to: other.x, withPrecision: p) &&
+            y.isEqual(to: other.y, withPrecision: p) &&
+            z.isEqual(to: other.z, withPrecision: p)
+    }
+}
