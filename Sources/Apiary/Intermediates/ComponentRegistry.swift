@@ -14,6 +14,7 @@ internal struct ComponentRegistry {
         [BoundingVolumeComponent<Hexagon>.componentID: BoundingVolumeComponent<Hexagon>.self,
          BoundingVolumeComponent<Triangle>
              .componentID: BoundingVolumeComponent<Triangle>.self,
+         CameraComponent.componentID: CameraComponent.self,
          GridComponent.componentID: GridComponent.self,
          ModelComponent.componentID: ModelComponent.self,
          SoilableComponent.componentID: SoilableComponent.self,
